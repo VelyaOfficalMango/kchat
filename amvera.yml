@@ -1,0 +1,16 @@
+meta:
+  environment: python
+  toolchain:
+    name: pip
+    version: "3.12"
+
+build:
+  requirementsPath: requirements.txt
+
+run:
+  # Amvera выполнит: python3 server.py
+  scriptName: server.py
+  # Постоянное хранилище платформы: server.py на Amvera кладёт данные в /data/kchat
+  persistenceMount: /data
+  # Порт внутри контейнера, который слушает server.py (KCHAT_PORT по умолчанию 8080)
+  containerPort: 8080
